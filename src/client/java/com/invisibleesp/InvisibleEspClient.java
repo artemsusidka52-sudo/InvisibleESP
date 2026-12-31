@@ -1,3 +1,4 @@
+
 package com.invisibleesp;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -17,6 +18,7 @@ public final class InvisibleEspClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath("invisibleesp", "main")
     );
+
     private static final Set<UUID> MARKED = new HashSet<>();
     private static boolean enabled = true;
     private static KeyMapping toggleKey;
@@ -33,10 +35,12 @@ public final class InvisibleEspClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleKey.consumeClick()) {
                 enabled = !enabled;
+
                 if (client.player != null) {
-                    client.player.displayClientMessage(Component.literal(
-                            "InvisibleESP: " + (enabled ? "ON" : "OFF")
-                    ), true);
+                    client.gui.setOverlayMessage(
+                            Component.literal("InvisibleESP: " + (enabled ? "ON" : "OFF")),
+                            true
+                    );
                 }
             }
 
@@ -46,8 +50,10 @@ public final class InvisibleEspClient implements ClientModInitializer {
             }
 
             Set<UUID> currentlyMarked = new HashSet<>();
+
             for (Player player : client.level.players()) {
                 if (player == client.player) continue;
+
                 if (enabled && player.isInvisible()) {
                     player.setGlowingTag(true);
                     currentlyMarked.add(player.getUUID());
@@ -62,6 +68,7 @@ public final class InvisibleEspClient implements ClientModInitializer {
                             .ifPresent(p -> p.setGlowingTag(false));
                 }
             }
+
             MARKED.clear();
             MARKED.addAll(currentlyMarked);
         });
@@ -71,3 +78,4 @@ public final class InvisibleEspClient implements ClientModInitializer {
         MARKED.clear();
     }
 }
+

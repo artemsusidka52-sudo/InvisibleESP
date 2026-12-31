@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "invisibleesp",
+  "version": "1.0.0",
+  "name": "InvisibleESP",
+  "description": "Highlights invisible players on the client.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.invisibleesp.InvisibleEspClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "fabric-api": ">=0.166.2+26.3",
+    "java": ">=25"
+  }
+}

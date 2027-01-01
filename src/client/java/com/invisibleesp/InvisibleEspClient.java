@@ -38,7 +38,6 @@ public final class InvisibleEspClient implements ClientModInitializer {
 
                 if (client.player != null) {
                   System.out.println("InvisibleESP: " + (enabled ? "ON" : "OFF"));
-                    );
                 }
             }
 

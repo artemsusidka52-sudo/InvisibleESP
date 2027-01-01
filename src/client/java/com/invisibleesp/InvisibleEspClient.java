@@ -37,9 +37,7 @@ public final class InvisibleEspClient implements ClientModInitializer {
                 enabled = !enabled;
 
                 if (client.player != null) {
-                    client.gui.setOverlayMessage(
-                            Component.literal("InvisibleESP: " + (enabled ? "ON" : "OFF")),
-                            true
+                  System.out.println("InvisibleESP: " + (enabled ? "ON" : "OFF"));
                     );
                 }
             }
